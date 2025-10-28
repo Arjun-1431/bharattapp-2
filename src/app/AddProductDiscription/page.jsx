@@ -8,12 +8,9 @@ const ICON_COUNT_OPTIONS = Array.from({ length: 20 }, (_, i) => i);
 export default function AddProductDescription() {
   const [category, setCategory] = useState("");
   const [productName, setProductName] = useState("");
-
   const [customerNameFlag, setCustomerNameFlag] = useState("no");
   const [logo, setLogo] = useState("no");
-
   const [iconsCount, setIconsCount] = useState(0);
-
   const [bundleName, setBundleName] = useState("");
   const [availableProducts, setAvailableProducts] = useState([]);
   const [selectedProducts, setSelectedProducts] = useState([]);
@@ -140,19 +137,19 @@ export default function AddProductDescription() {
   };
 
   return (
-    <div className="mx-auto max-w-2xl p-6">
-      <div className="rounded-lg border p-4">
+    <div className="mx-auto max-w-2xl p-6 text-white">
+      <div className="rounded-lg border border-gray-700 p-4 backdrop-blur-md bg-transparent shadow-lg">
         <h2 className="text-lg mb-4 font-semibold">Add Product</h2>
 
         <form className="space-y-5" onSubmit={submit}>
           <label className="block">
             <span>Category</span>
             <select
-              className="w-full mt-1 border rounded px-2 py-2"
+              className="w-full mt-1 border border-gray-600 rounded px-2 py-2 bg-transparent text-white appearance-none focus:outline-none focus:ring-2 focus:ring-blue-500"
               value={category}
               onChange={(e) => onCategoryChange(e.target.value)}
             >
-              <option className=" " value="">Select Category</option>
+              <option value="">Select Category</option>
               {CATEGORIES.map((c) => (
                 <option key={c} value={c}>
                   {c}
@@ -165,7 +162,7 @@ export default function AddProductDescription() {
           {category && category !== "Bundal" && (
             <>
               <input
-                className="w-full border rounded px-2 py-2"
+                className="w-full border border-gray-600 rounded px-2 py-2 bg-transparent text-white placeholder-gray-400"
                 placeholder="Product Name"
                 value={productName}
                 onChange={(e) => setProductName(e.target.value)}
@@ -176,7 +173,7 @@ export default function AddProductDescription() {
                   <label>
                     Customer Name
                     <select
-                      className="w-full mt-1 border rounded px-2 py-2"
+                      className="w-full mt-1 border border-gray-600 rounded px-2 py-2 bg-transparent text-white appearance-none"
                       value={customerNameFlag}
                       onChange={(e) => setCustomerNameFlag(e.target.value)}
                     >
@@ -188,7 +185,7 @@ export default function AddProductDescription() {
                   <label>
                     Logo
                     <select
-                      className="w-full mt-1 border rounded px-2 py-2"
+                      className="w-full mt-1 border border-gray-600 rounded px-2 py-2 bg-transparent text-white appearance-none"
                       value={logo}
                       onChange={(e) => setLogo(e.target.value)}
                     >
@@ -204,7 +201,7 @@ export default function AddProductDescription() {
                   <label>
                     Icons Count
                     <select
-                      className="w-full mt-1 border rounded px-2 py-2"
+                      className="w-full mt-1 border border-gray-600 rounded px-2 py-2 bg-transparent text-white appearance-none"
                       value={iconsCount}
                       onChange={(e) => setIconsCount(Number(e.target.value))}
                     >
@@ -219,7 +216,7 @@ export default function AddProductDescription() {
                   <label>
                     Logo
                     <select
-                      className="w-full mt-1 border rounded px-2 py-2"
+                      className="w-full mt-1 border border-gray-600 rounded px-2 py-2 bg-transparent text-white appearance-none"
                       value={logo}
                       onChange={(e) => setLogo(e.target.value)}
                     >
@@ -236,14 +233,14 @@ export default function AddProductDescription() {
           {category === "Bundal" && (
             <>
               <input
-                className="w-full border rounded px-2 py-2"
+                className="w-full border border-gray-600 rounded px-2 py-2 bg-transparent text-white placeholder-gray-400"
                 placeholder="Bundle Name"
                 value={bundleName}
                 onChange={(e) => setBundleName(e.target.value)}
               />
 
               <select
-                className="w-full border rounded px-2 py-2"
+                className="w-full border border-gray-600 rounded px-2 py-2 bg-transparent text-white appearance-none"
                 value={selectedProductId}
                 onChange={(e) => setSelectedProductId(e.target.value)}
               >
@@ -257,7 +254,7 @@ export default function AddProductDescription() {
 
               <button
                 type="button"
-                className="px-4 py-2 bg-black text-white rounded"
+                className="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700"
                 onClick={addProductToBundle}
               >
                 Add
@@ -270,7 +267,7 @@ export default function AddProductDescription() {
                   </span>
                   <button
                     type="button"
-                    className="text-red-600"
+                    className="text-red-400 hover:text-red-600"
                     onClick={() => removeProduct(p.id)}
                   >
                     ✕
@@ -280,13 +277,9 @@ export default function AddProductDescription() {
             </>
           )}
 
-          {/* <pre className="text-xs border p-2 bg-gray-100 rounded">
-            {JSON.stringify(payload, null, 2)}
-          </pre> */}
-
           <button
             type="submit"
-            className="px-6 py-2 bg-green-600 text-white rounded font-semibold"
+            className="px-6 py-2 bg-green-600 text-white rounded font-semibold hover:bg-green-700"
           >
             Save
           </button>

@@ -44,3 +44,23 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+
+/* Transparent dropdown for dark mode */
+select,
+select option {
+  background-color: rgba(0, 0, 0, 0.6) !important;
+  color: white !important;
+  backdrop-filter: blur(8px);
+  border: none !important;
+}
+
+/* Optional hover effect */
+option:hover {
+  background-color: rgba(255, 255, 255, 0.2) !important;
+}
+
+/* Remove outline on focus */
+select:focus {
+  outline: none !important;
+}
